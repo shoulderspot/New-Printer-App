@@ -27,6 +27,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -101,7 +104,7 @@ fun AppScreen(vm: MainViewModel, dark: Boolean, onPickPhotos: () -> Unit, onPick
     }
     vm.editing?.let { EditDialog(vm, it) }
 }
-
+@Composable private fun Modifier.scaleLayer(s: Float): Modifier = this.then(Modifier.scale(s))
 /** Compose's Modifier has no built-in scale-by-float on an Icon without a graphicsLayer; this keeps call sites terse. */
 @Composable private fun Modifier.graphicsLayerScale(s: Float): Modifier = this.then(Modifier.scaleLayer(s))
 @Composable private fun Modifier.scaleLayer(s: Float): Modifier = this.then(Modifier.scale(s))
