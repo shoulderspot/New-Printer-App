@@ -68,7 +68,7 @@ fun AppScreen(vm: MainViewModel, dark: Boolean, onPickPhotos: () -> Unit, onPick
                     NavigationBarItem(selected = vm.tab == i, onClick = { vm.tab = i },
                         icon = {
                             val scale by animateFloatAsState(if (vm.tab == i) 1.15f else 1f, chipSpring, label = "navIcon")
-                            Icon(icons[i], l, modifier = Modifier.graphicsLayerScale(scale))
+                            Icon(icons[i], l, modifier = Modifier.scaleLayer(scale))
                         },
                         label = { Text(if (i == 1 && vm.entries.isNotEmpty()) "Pages (${vm.entries.size})" else l) })
                 }
@@ -103,9 +103,8 @@ fun AppScreen(vm: MainViewModel, dark: Boolean, onPickPhotos: () -> Unit, onPick
     vm.editing?.let { EditDialog(vm, it) }
 }
 
-/** Compose's Modifier has no built-in scale-by-float on an Icon without a graphicsLayer; this keeps call sites terse. */
-@Composable private fun Modifier.graphicsLayerScale(s: Float): Modifier = this.then(Modifier.scaleLayer(s))
-@Composable private fun Modifier.scaleLayer(s: Float): Modifier = this.then(Modifier.scale(s))
+/** Keeps call sites terse when applying a uniform scale factor to a Modifier. */
+private fun Modifier.scaleLayer(s: Float): Modifier = this.then(Modifier.scale(s))
 
 @Composable private fun Page(content: @Composable ColumnScope.() -> Unit) =
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
@@ -499,4 +498,6 @@ private fun statusColor(s: MachineState, dark: Boolean) = when (s) {
         } }
     }
 }
+```[cite: 1]
 
+If you still see `Conflicting overloads` for `scaleLayer` after replacing `Ui.kt`, check other files in `com.usbprint.app` (such as `Motion.kt`) for a second `fun Modifier.scaleLayer(s: Float)` definition.
