@@ -104,7 +104,7 @@ fun AppScreen(vm: MainViewModel, dark: Boolean, onPickPhotos: () -> Unit, onPick
 
 /** Compose's Modifier has no built-in scale-by-float on an Icon without a graphicsLayer; this keeps call sites terse. */
 @Composable private fun Modifier.graphicsLayerScale(s: Float): Modifier = this.then(Modifier.scaleLayer(s))
-@Composable private fun Modifier.scaleLayer(s: Float): Modifier = androidx.compose.ui.draw.scale(s)
+@Composable private fun Modifier.scaleLayer(s: Float): Modifier = this.then(Modifier.scale(s))
 
 @Composable private fun Page(content: @Composable ColumnScope.() -> Unit) =
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
