@@ -262,7 +262,7 @@ private fun statusColor(s: MachineState, dark: Boolean) = when (s) {
             Text("${index + 1}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.width(26.dp))
             Box(Modifier.size(width = 56.dp, height = 72.dp).clip(RoundedCornerShape(8.dp)).background(Color.White), contentAlignment = Alignment.Center) {
                 if (thumb == null) Shimmer(Modifier.fillMaxSize())
-                AnimatedVisibility(thumb != null, enter = fadeIn(tween(220))) {
+                androidx.compose.animation.AnimatedVisibility(visible = thumb != null, enter = fadeIn(tween(220))) {
                     thumb?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
                 }
             }
